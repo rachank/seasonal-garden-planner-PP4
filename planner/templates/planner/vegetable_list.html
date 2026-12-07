@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Vegetables{% endblock %}
+{% block content %}
+{# Page heading and short introduction#}
+<h1>Vegetables</h1>
+<p>Explore the different vegetables and discover when to sow them. Choose a season to see what to plant today or another time.</p>
+
+{# Season filter: 'All' plus one button per season #}
+<nav aria-label="Filter by season" class="mb-3">
+    <a href="{% url 'vegetable_list'%}" class="btn btn-outline-secondary btn-sm">All</a>
+    {% for value, label in seasons %}
+        <a href="?season={{ value }}" class="btn btn-outline-secondary btn-sm">{{ label }}</a>
+    {% endfor %}
+</nav>
+
+{# One card given per vegetable, or a message if no matches #}
+<div class="row">
+    {% for vegetable in vegetables %}
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+            <article class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5">{{ vegetable.name}}</h2>
+                    <p>{{ vegetable.get_season_display}}</p>
+                </div>
+            </article>
+        </div>
+    {% empty %}
+        <p>No vegetables found.</p>
+    {% endfor %}
+</div>
+{% endblock %}
